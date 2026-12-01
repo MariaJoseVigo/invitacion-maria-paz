@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>María Paz • Mi Primer Añito</title>
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, redes, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="María Paz • Mi Primer Añito">
+    <meta property="og:description" content="20 de Diciembre • 17:00 hs • Florencia Eventos - General Artigas">
+    <meta property="og:image" content="https://TU-DOMINIO-VERCEL.vercel.app/portada-mariapaz.jpg">
+    <meta property="og:image:alt" content="Invitación al primer añito de María Paz">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="María Paz • Mi Primer Añito">
+    <meta name="twitter:description" content="20 de Diciembre • 17:00 hs • Florencia Eventos - General Artigas">
+    <meta name="twitter:image" content="https://TU-DOMINIO-VERCEL.vercel.app/portada-mariapaz.jpg">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tipografías Editoriales de Papelería Fina -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Iconos minimalistas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --rosa-suave: #fcebf0;
+            --rosa-petalo: #f7cfd8;
+            --bosque-claro: #eef4ec;
+            --bosque-suave: #8fa98d;
+            --bosque-banda: #557054;
+            --bosque-oscuro: #3c523b;
+            --marfil: #fffdf9;
+            --dorado: #cfa861;
+            --dorado-oscuro: #9a7432;
+            --texto: #524044;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-color: #fffefb;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto);
+        }
+
+        /* Fondo de acuarela medio transparentito */
+        .bg-acuarela-suave {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url('fondo-bosque.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.42;
+        }
+
+        .bg-acuarela-velo {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 254, 251, 0.45) 0%,
+                rgba(253, 246, 248, 0.35) 50%,
+                rgba(246, 250, 244, 0.45) 100%
+            );
+        }
+
+        .font-script {
+            font-family: 'Alex Brush', cursive;
+        }
+
+        .font-serif-editorial {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Destellos suaves de bosque encantado */
+        .magic-sparkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(255, 248, 220, 0.95) 0%, rgba(207, 168, 97, 0.45) 55%, transparent 100%);
+            animation: floatSparkle var(--dur, 7s) infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes floatSparkle {
+            0% {
+                transform: translateY(18px) scale(0.6);
+                opacity: 0;
+            }
+            25% {
+                opacity: var(--max-op, 0.75);
+            }
+            75% {
+                opacity: var(--max-op, 0.65);
+            }
+            100% {
+                transform: translateY(-38px) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Cuadradito pequeño y discreto para el audio */
+        .sound-tab-btn {
+            position: fixed;
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
+            z-index: 50;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid rgba(207, 168, 97, 0.65);
+            background: linear-gradient(155deg, #5e7a5d 0%, #455e44 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(47, 66, 46, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        @media (min-width: 640px) {
+            .sound-tab-btn {
+                top: 16px;
+                right: 16px;
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+            }
+        }
+
+        .sound-tab-btn:hover {
+            filter: brightness(1.06);
+        }
+
+        .sound-tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        .eq-bars {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            height: 14px;
+        }
+
+        .eq-bars span {
+            display: block;
+            width: 2px;
+            border-radius: 999px;
+            background-color: #ffffff;
+            transition: height 0.25s ease, opacity 0.25s ease;
+        }
+
+        .eq-bars span:nth-child(1) { height: 5px; }
+        .eq-bars span:nth-child(2) { height: 9px; }
+        .eq-bars span:nth-child(3) { height: 13px; }
+        .eq-bars span:nth-child(4) { height: 8px; }
+        .eq-bars span:nth-child(5) { height: 11px; }
+
+        .sound-tab-btn.playing .eq-bars span {
+            animation: eqPulse 0.9s infinite ease-in-out;
+        }
+        .sound-tab-btn.playing .eq-bars span:nth-child(1) { animation-delay: 0.0s; }
+        .sound-tab-btn.playing .eq-bars span:nth-child(2) { animation-delay: 0.14s; }
+        .sound-tab-btn.playing .eq-bars span:nth-child(3) { animation-delay: 0.28s; }
+        .sound-tab-btn.playing .eq-bars span:nth-child(4) { animation-delay: 0.18s; }
+        .sound-tab-btn.playing .eq-bars span:nth-child(5) { animation-delay: 0.08s; }
+
+        @keyframes eqPulse {
+            0%, 100% { transform: scaleY(0.55); opacity: 0.8; }
+            50% { transform: scaleY(1.25); opacity: 1; }
+        }
+
+        /* Botón Play centrado sobre el video */
+        .video-center-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(255, 253, 249, 0.9);
+            background: rgba(60, 82, 59, 0.78);
+            backdrop-filter: blur(4px);
+            color: #fffdf9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 26px rgba(36, 52, 35, 0.34);
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
+        }
+
+        .video-center-play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.06);
+            background: rgba(69, 93, 68, 0.9);
+        }
+
+        .video-center-play-btn:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .video-center-play-btn i {
+            margin-left: 3px;
+            font-size: 22px;
+        }
+
+        .video-center-play-btn.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Indicación de scroll al costadito del video */
+        .side-scroll-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(255, 253, 249, 0.86);
+            border: 1px solid rgba(207, 168, 97, 0.5);
+            color: #455e44;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(60, 82, 59, 0.1);
+            animation: gentleBob 2.2s infinite ease-in-out;
+        }
+
+        @media (min-width: 640px) {
+            .side-scroll-hint {
+                writing-mode: vertical-rl;
+                text-orientation: mixed;
+                padding: 12px 6px;
+                gap: 8px;
+            }
+        }
+
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        /* Banda integrada para la cuenta regresiva */
+        .banda-bosque-suave {
+            background: linear-gradient(180deg, rgba(85, 112, 84, 0.92) 0%, rgba(69, 93, 68, 0.95) 100%);
+            box-shadow: 0 14px 34px rgba(60, 82, 59, 0.14);
+        }
+
+        /* Anillo circular de cuenta regresiva */
+        .ring-counter {
+            width: clamp(66px, 16.5vw, 98px);
+            height: clamp(66px, 16.5vw, 98px);
+            border-radius: 9999px;
+            border: 1.25px solid rgba(255, 253, 249, 0.55);
+            background: rgba(255, 253, 249, 0.09);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .ring-counter:hover {
+            transform: translateY(-2px);
+        }
+
+        .ring-counter::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(247, 207, 216, 0.55);
+        }
+
+        /* Bloque editorial refinado para fecha y hora */
+        .editorial-datetime-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.78) 0%, rgba(252, 235, 240, 0.42) 100%);
+            border-top: 1px solid rgba(207, 168, 97, 0.42);
+            border-bottom: 1px solid rgba(207, 168, 97, 0.42);
+        }
+
+        /* Transición suave al hacer scroll */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-bosque-solid {
+            background: linear-gradient(135deg, #5a7459 0%, #455e44 100%);
+            color: #ffffff;
+            border: 1px solid rgba(207, 168, 97, 0.6);
+            box-shadow: 0 8px 22px rgba(60, 82, 59, 0.2);
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-bosque-solid:hover {
+            filter: brightness(1.05);
+            box-shadow: 0 10px 26px rgba(60, 82, 59, 0.26);
+        }
+
+        .btn-bosque-solid:active {
+            transform: scale(0.97);
+        }
+
+        .btn-rosa-solid {
+            background: linear-gradient(135deg, #e29fab 0%, #c9818f 100%);
+            color: #ffffff;
+            border: 1px solid rgba(207, 168, 97, 0.65);
+            box-shadow: 0 8px 22px rgba(201, 129, 143, 0.3);
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-rosa-solid:hover {
+            filter: brightness(1.04);
+            box-shadow: 0 10px 26px rgba(201, 129, 143, 0.36);
+        }
+
+        .btn-rosa-solid:active {
+            transform: scale(0.97);
+        }
+
+        /* Botón salvia estilo referencia para Agendar Evento */
+        .btn-salvia-calendar {
+            background: linear-gradient(135deg, #98ad95 0%, #839a80 100%);
+            color: #ffffff;
+            border: 1px solid rgba(255, 253, 249, 0.55);
+            box-shadow: 0 8px 20px rgba(85, 112, 84, 0.2);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-salvia-calendar:hover {
+            filter: brightness(1.04);
+        }
+
+        .btn-salvia-calendar:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo de acuarela medio transparentito -->
+    <div class="bg-acuarela-suave" aria-hidden="true"></div>
+    <div class="bg-acuarela-velo" aria-hidden="true"></div>
+
+    <!-- Destellos suaves de bosque encantado -->
+    <div class="magic-sparkles" aria-hidden="true">
+        <span class="sparkle" style="width: 6px; height: 6px; top: 18%; left: 12%; --dur: 6.5s; --max-op: 0.7;"></span>
+        <span class="sparkle" style="width: 8px; height: 8px; top: 34%; left: 82%; --dur: 8s; --max-op: 0.65;"></span>
+        <span class="sparkle" style="width: 5px; height: 5px; top: 52%; left: 22%; --dur: 7.2s; --max-op: 0.75;"></span>
+        <span class="sparkle" style="width: 7px; height: 7px; top: 68%; left: 76%; --dur: 6.8s; --max-op: 0.6;"></span>
+        <span class="sparkle" style="width: 6px; height: 6px; top: 84%; left: 35%; --dur: 7.6s; --max-op: 0.7;"></span>
+    </div>
+
+    <!-- Cuadradito pequeño para música suave de haditas -->
+    <button
+        id="music-toggle"
+        type="button"
+        onclick="toggleHaditasMusic()"
+        class="sound-tab-btn"
+        aria-label="Activar o pausar música de haditas">
+        <span class="eq-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+
+    <!-- 1. PRIMERO: VIDEO EN VERTICAL -->
+    <section id="sec-video" class="relative z-10 w-full pt-12 pb-10 sm:py-14 px-4 flex flex-col justify-center items-center gap-3">
+        <p class="font-serif-editorial italic text-xl sm:text-2xl text-[#455e44] text-center">
+            El bosque encantado de María Paz
+        </p>
+
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+            <div class="relative w-full max-w-[310px] sm:max-w-[360px] aspect-[9/16] rounded-2xl overflow-hidden border border-[#cfa861]/60 bg-[#f8e9ee] shadow-[0_18px_42px_rgba(69,93,68,0.16)]">
+                <video
+                    id="video-cuento"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    class="w-full h-full object-cover block bg-[#f7e7ec]">
+                    <source src="cuento-maria-paz.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+
+                <!-- Botón Play en el centro del video -->
+                <button
+                    id="video-play-btn"
+                    type="button"
+                    onclick="playCuentoVideo()"
+                    class="video-center-play-btn"
+                    aria-label="Reproducir video">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+
+            <!-- Indicación de scroll al costadito -->
+            <a href="#sec-countdown" class="side-scroll-hint" aria-label="Bajar para ver más información">
+                <span>Scroll</span>
+                <i class="fa-solid fa-arrow-down text-[9px] text-[#9a7432]"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. LUEGO: CUENTA REGRESIVA -->
+    <section id="sec-countdown" class="reveal-on-scroll banda-bosque-suave relative z-10 w-full py-10 sm:py-12 px-4 sm:px-8 text-[#fffdf9]">
+        <div class="w-full max-w-4xl mx-auto flex flex-col items-center text-center gap-5">
+            <p class="font-serif-editorial italic text-xl sm:text-2xl tracking-wide text-[#fcebf0]">
+                Falta muy poquito para la magia
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-6 md:gap-8">
+                <div class="ring-counter">
+                    <span id="cd-days" class="font-serif-editorial text-2xl sm:text-4xl font-semibold leading-none text-[#fffdf9]">00</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#fcebf0] mt-1">Días</span>
+                </div>
+                <div class="ring-counter">
+                    <span id="cd-hours" class="font-serif-editorial text-2xl sm:text-4xl font-semibold leading-none text-[#fffdf9]">00</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#fcebf0] mt-1">Horas</span>
+                </div>
+                <div class="ring-counter">
+                    <span id="cd-mins" class="font-serif-editorial text-2xl sm:text-4xl font-semibold leading-none text-[#fffdf9]">00</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#fcebf0] mt-1">Min</span>
+                </div>
+                <div class="ring-counter">
+                    <span id="cd-secs" class="font-serif-editorial text-2xl sm:text-4xl font-semibold leading-none text-[#fffdf9]">00</span>
+                    <span class="text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-[#fcebf0] mt-1">Seg</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3 Y 4. FECHA Y HORA CON ESTILO EDITORIAL REFINADO -->
+    <div class="editorial-datetime-card relative z-10 w-full py-9 sm:py-11 px-4 flex flex-col items-center text-center gap-3">
+        <!-- Detalle botánico superior -->
+        <svg class="w-28 h-6 text-[#7d967b]/80" viewBox="0 0 140 28" fill="none">
+            <path d="M10 16 Q 70 8, 130 16" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M44 13 C 38 6, 28 8, 34 15 Z" fill="#9eb59c" fill-opacity="0.75"/>
+            <path d="M96 13 C 102 6, 112 8, 106 15 Z" fill="#9eb59c" fill-opacity="0.75"/>
+            <circle cx="70" cy="13" r="3" fill="#cfa861"/>
+        </svg>
+
+        <!-- 3. LA FECHA -->
+        <section id="sec-date" class="reveal-on-scroll w-full">
+            <p class="font-serif-editorial text-3xl sm:text-5xl font-semibold text-[#9a7432] tracking-[0.12em] uppercase">
+                20 de Diciembre
+            </p>
+        </section>
+
+        <!-- 4. LA HORA -->
+        <section id="sec-time" class="reveal-on-scroll w-full flex items-center justify-center gap-3 pt-0.5">
+            <span class="h-[1px] w-10 sm:w-14 bg-[#cfa861]/55"></span>
+            <span class="font-serif-editorial italic text-2xl sm:text-3xl font-semibold text-[#455e44] tracking-[0.08em]">
+                17:00 hs
+            </span>
+            <span class="h-[1px] w-10 sm:w-14 bg-[#cfa861]/55"></span>
+        </section>
+    </div>
+
+    <!-- 5. DESPUÉS: UBICACIÓN -->
+    <section id="sec-location" class="reveal-on-scroll relative z-10 w-full py-9 sm:py-11 px-4 sm:px-8">
+        <div class="w-full max-w-md mx-auto flex flex-col items-center text-center gap-3">
+            <!-- Stickercito de varita mágica / bosque encantado estilo editorial -->
+            <svg class="w-11 h-11 text-[#3c523b]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M16 48 L44 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M41 23 L46 18" stroke="#cfa861" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M46 11 L47.8 15.2 L52.3 15.6 L48.9 18.5 L49.9 23 L46 20.6 L42.1 23 L43.1 18.5 L39.7 15.6 L44.2 15.2 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="#fadadd" fill-opacity="0.65"/>
+                <circle cx="53" cy="25" r="1.6" fill="#cfa861"/>
+                <circle cx="35" cy="13" r="1.5" fill="#7d967b"/>
+            </svg>
+
+            <h2 class="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#455e44] leading-snug">
+                Lugar: Florencia Eventos - General Artigas
+            </h2>
+
+            <a
+                href="https://maps.google.com/?q=-26.931738,-56.220085"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-bosque-solid w-full max-w-[260px] py-3 px-5 rounded-full text-xs tracking-[0.16em] uppercase font-medium flex items-center justify-center gap-2 mt-1">
+                <i class="fa-solid fa-location-dot text-xs text-[#f7cfd8]"></i>
+                <span>Cómo llegar</span>
+            </a>
+
+            <!-- Stickercito entre Cómo llegar y Confirmación de asistencia -->
+            <svg class="w-12 h-12 text-[#3c523b] mt-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="10" y="16" width="44" height="32" rx="5" stroke="currentColor" stroke-width="2.1" fill="#fffdf9" fill-opacity="0.7"/>
+                <path d="M11 18 L32 33 L53 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M32 42 C 32 42, 26.5 38.5, 26.5 35.3 C 26.5 33.7, 27.8 32.6, 29.3 32.6 C 30.5 32.6, 31.4 33.3, 32 34.3 C 32.6 33.3, 33.5 32.6, 34.7 32.6 C 36.2 32.6, 37.5 33.7, 37.5 35.3 C 37.5 38.5, 32 42, 32 42 Z" fill="#f7cfd8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 6. DESPUÉS: CONFIRMAR ASISTENCIA -->
+    <section id="sec-confirm" class="reveal-on-scroll relative z-10 w-full py-5 sm:py-7 px-4 sm:px-8">
+        <div class="w-full max-w-md mx-auto flex flex-col items-center text-center gap-3.5">
+            <p class="text-[11px] sm:text-xs tracking-[0.24em] uppercase text-[#455e44] font-semibold">
+                Confirmación de Asistencia
+            </p>
+            <p class="font-serif-editorial italic text-lg sm:text-xl text-[#6c575c]">
+                Esperamos que seas parte de esta celebración
+            </p>
+
+            <a
+                id="btn-whatsapp"
+                href="https://wa.me/595981399293"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-rosa-solid w-full max-w-[260px] py-3 px-5 rounded-full text-xs tracking-[0.16em] uppercase font-medium flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span>Confirmar asistencia</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 7. DESPUÉS: AGENDAR EVENTO EN CALENDARIO (ESTILO REFERENCIA) -->
+    <section id="sec-calendar" class="reveal-on-scroll relative z-10 w-full pt-4 pb-14 sm:pt-5 sm:pb-16 px-4 sm:px-8">
+        <div class="w-full max-w-md mx-auto flex flex-col items-center text-center gap-3.5">
+            <!-- Ícono de calendario con corazón estilo editorial -->
+            <svg class="w-12 h-12 text-[#3c523b]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="11" y="15" width="42" height="38" rx="6" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M11 25 H53" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M21 10 V19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M43 10 V19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 45 C 32 45, 22 39, 22 33.5 C 22 30.8, 24.2 29, 26.8 29 C 28.8 29, 30.7 30.2, 32 32 C 33.3 30.2, 35.2 29, 37.2 29 C 39.8 29, 42 30.8, 42 33.5 C 42 39, 32 45, 32 45 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+
+            <p class="font-serif-editorial italic text-xl sm:text-2xl text-[#524044]">
+                ¡Agendá la fecha en tu calendario!
+            </p>
+
+            <div class="relative w-full max-w-[235px]">
+                <button
+                    id="btn-calendar-toggle"
+                    type="button"
+                    onclick="toggleCalendarMenu(event)"
+                    class="btn-salvia-calendar w-full py-2.5 px-5 rounded-full text-[11px] tracking-[0.16em] uppercase font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Agendar evento</span>
+                    <i id="calendar-chevron" class="fa-solid fa-caret-down text-xs transition-transform duration-200"></i>
+                </button>
+
+                <div
+                    id="calendar-dropdown"
+                    class="hidden mt-2 w-full rounded-2xl bg-[#fffdf9] border border-[#cfa861]/55 shadow-[0_12px_28px_rgba(60,82,59,0.16)] overflow-hidden text-left z-30">
+                    <a
+                        id="cal-google"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-2.5 px-4 py-2.5 text-xs text-[#455e44] hover:bg-[#eef4ec] transition-colors">
+                        <i class="fa-brands fa-google text-[#9a7432]"></i>
+                        <span>Google Calendar</span>
+                    </a>
+                    <a
+                        id="cal-outlook"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-2.5 px-4 py-2.5 text-xs text-[#455e44] hover:bg-[#eef4ec] border-t border-[#cfa861]/20 transition-colors">
+                        <i class="fa-regular fa-calendar-check text-[#9a7432]"></i>
+                        <span>Outlook</span>
+                    </a>
+                    <button
+                        type="button"
+                        onclick="downloadICSFile()"
+                        class="w-full flex items-center gap-2.5 px-4 py-2.5 text-xs text-[#455e44] hover:bg-[#eef4ec] border-t border-[#cfa861]/20 transition-colors text-left cursor-pointer">
+                        <i class="fa-brands fa-apple text-[#9a7432]"></i>
+                        <span>Apple / iCal (.ics)</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="font-script text-3xl sm:text-4xl text-[#9a7432] pt-3">
+                ¡Te esperamos en el bosque encantado!
+            </p>
+        </div>
+    </section>
+
+    <script>
+        function playCuentoVideo() {
+            const video = document.getElementById('video-cuento');
+            if (!video) return;
+            video.play().catch(() => {});
+        }
+
+        // 1. Enlace de WhatsApp limpio (sin emojis que generen signos de interrogación)
+        document.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('video-cuento');
+            const playBtn = document.getElementById('video-play-btn');
+            if (video && playBtn) {
+                const syncPlayBtn = () => {
+                    if (video.paused || video.ended) {
+                        playBtn.classList.remove('is-hidden');
+                    } else {
+                        playBtn.classList.add('is-hidden');
+                    }
+                };
+                video.addEventListener('play', syncPlayBtn);
+                video.addEventListener('pause', syncPlayBtn);
+                video.addEventListener('ended', syncPlayBtn);
+            }
+
+            const btnWhatsapp = document.getElementById('btn-whatsapp');
+            if (btnWhatsapp) {
+                const telefono = '595981399293';
+                const mensaje = '¡Hola mami de María Paz! Qué emoción celebrar su primer añito. Confirmamos asistencia de parte de la familia: __________.';
+                btnWhatsapp.href = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+            }
+
+            // Configurar enlaces de calendario (20 de diciembre a las 17:00 hs)
+            setupCalendarLinks();
+
+            // Cerrar menú de calendario al hacer clic fuera
+            document.addEventListener('click', (e) => {
+                const dropdown = document.getElementById('calendar-dropdown');
+                const toggleBtn = document.getElementById('btn-calendar-toggle');
+                if (dropdown && !dropdown.classList.contains('hidden')) {
+                    if (!dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+                        dropdown.classList.add('hidden');
+                        document.getElementById('calendar-chevron')?.classList.remove('rotate-180');
+                    }
+                }
+            });
+
+            // 2. Aparición suave al hacer scroll
+            const sections = document.querySelectorAll('.reveal-on-scroll');
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+            sections.forEach((sec) => observer.observe(sec));
+
+            // 3. Reproducir música suave de haditas automáticamente al empezar a hacer scroll
+            let autoStartedOnScroll = false;
+            window.addEventListener('scroll', () => {
+                if (!autoStartedOnScroll && window.scrollY > 25) {
+                    autoStartedOnScroll = true;
+                    if (!isMusicPlaying) {
+                        startHaditasMusic();
+                    }
+                }
+            }, { passive: true });
+
+            // 4. Cuenta regresiva al 20 de diciembre a las 17:00 hs
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+
+        function getNextEventYear() {
+            const now = new Date();
+            let year = now.getFullYear();
+            const target = new Date(year, 11, 20, 17, 0, 0);
+            if (target <= now) {
+                year += 1;
+            }
+            return year;
+        }
+
+        function setupCalendarLinks() {
+            const year = getNextEventYear();
+            // Hora local sin 'Z' para que respete 17:00 hs en el calendario de cada invitado
+            const startLocal = `${year}1220T170000`;
+            const endLocal = `${year}1220T210000`;
+            const title = 'María Paz • Mi Primer Añito';
+            const details = 'Celebración del primer añito de María Paz en el Bosque Encantado.';
+            const location = 'Florencia Eventos - General Artigas';
+
+            const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${startLocal}/${endLocal}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+            const outlookUrl = `https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${encodeURIComponent(title)}&startdt=${year}-12-20T17:00:00&enddt=${year}-12-20T21:00:00&body=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+
+            const calGoogle = document.getElementById('cal-google');
+            const calOutlook = document.getElementById('cal-outlook');
+            if (calGoogle) calGoogle.href = googleUrl;
+            if (calOutlook) calOutlook.href = outlookUrl;
+        }
+
+        function downloadICSFile() {
+            const year = getNextEventYear();
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Maria Paz//Primer Anito//ES',
+                'BEGIN:VEVENT',
+                `DTSTART:${year}1220T170000`,
+                `DTEND:${year}1220T210000`,
+                'SUMMARY:María Paz • Mi Primer Añito',
+                'DESCRIPTION:Celebración del primer añito de María Paz.',
+                'LOCATION:Florencia Eventos - General Artigas',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'maria-paz-primer-anito.ics';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function toggleCalendarMenu(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('calendar-dropdown');
+            const chevron = document.getElementById('calendar-chevron');
+            if (dropdown) {
+                dropdown.classList.toggle('hidden');
+                chevron?.classList.toggle('rotate-180');
+            }
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            let year = now.getFullYear();
+            let target = new Date(year, 11, 20, 17, 0, 0);
+            if (target <= now) {
+                target = new Date(year + 1, 11, 20, 17, 0, 0);
+            }
+
+            const diff = Math.max(0, target - now);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+
+        // 5. Musiquita suave de haditas con Web Audio API
+        let audioCtx = null;
+        let musicInterval = null;
+        let isMusicPlaying = false;
+
+        const fairyNotes = [523.25, 659.25, 783.99, 987.77, 1046.50, 987.77, 783.99, 659.25];
+        let noteIndex = 0;
+
+        function playFairyChime(freq) {
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            const now = audioCtx.currentTime;
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.035, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 1.4);
+        }
+
+        function startHaditasMusic() {
+            const btn = document.getElementById('music-toggle');
+
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) {
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            btn.classList.add('playing');
+
+            playFairyChime(fairyNotes[noteIndex % fairyNotes.length]);
+            noteIndex++;
+
+            musicInterval = setInterval(() => {
+                if (audioCtx && audioCtx.state === 'running') {
+                    playFairyChime(fairyNotes[noteIndex % fairyNotes.length]);
+                    noteIndex++;
+                }
+            }, 650);
+        }
+
+        function stopHaditasMusic() {
+            const btn = document.getElementById('music-toggle');
+
+            isMusicPlaying = false;
+            btn.classList.remove('playing');
+
+            if (musicInterval) {
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+        }
+
+        function toggleHaditasMusic() {
+            if (!isMusicPlaying) {
+                startHaditasMusic();
+            } else {
+                stopHaditasMusic();
+            }
+        }
+    </script>
+</body>
+</html>
