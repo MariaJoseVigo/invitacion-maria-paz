@@ -622,9 +622,12 @@
     </section>
 
     <script>
+        let autoStartedOnScroll = false;
+
         function playCuentoVideo() {
             const video = document.getElementById('video-cuento');
             if (!video) return;
+            stopHaditasMusic();
             video.play().catch(() => {});
         }
 
@@ -640,7 +643,12 @@
                         playBtn.classList.add('is-hidden');
                     }
                 };
-                video.addEventListener('play', syncPlayBtn);
+                video.addEventListener('play', () => {
+                    // Evita que arranque la música de fondo si el usuario luego hace scroll mientras mira el video
+                    autoStartedOnScroll = true;
+                    stopHaditasMusic();
+                    syncPlayBtn();
+                });
                 video.addEventListener('pause', syncPlayBtn);
                 video.addEventListener('ended', syncPlayBtn);
             }
@@ -682,12 +690,13 @@
             );
             sections.forEach((sec) => observer.observe(sec));
 
-            // 3. Reproducir música suave de haditas automáticamente al empezar a hacer scroll
-            let autoStartedOnScroll = false;
+            // 3. Reproducir música suave de haditas automáticamente al empezar a hacer scroll (si no está sonando el video)
             window.addEventListener('scroll', () => {
                 if (!autoStartedOnScroll && window.scrollY > 25) {
                     autoStartedOnScroll = true;
-                    if (!isMusicPlaying) {
+                    const vid = document.getElementById('video-cuento');
+                    const videoPlaying = vid && !vid.paused && !vid.ended;
+                    if (!isMusicPlaying && !videoPlaying) {
                         startHaditasMusic();
                     }
                 }
@@ -710,7 +719,6 @@
 
         function setupCalendarLinks() {
             const year = getNextEventYear();
-            // Hora local sin 'Z' para que respete 17:00 hs en el calendario de cada invitado
             const startLocal = `${year}1220T170000`;
             const endLocal = `${year}1220T210000`;
             const title = 'María Paz • Mi Primer Añito';
